@@ -1,0 +1,308 @@
+<!--
+ Copyright (c) 2014, 2025, Oracle and/or its affiliates.
+ Licensed under The Universal Permissive License (UPL), Version 1.0
+ as shown at https://oss.oracle.com/licenses/upl/
+ -->
+<div class="oj-hybrid-padding">
+    <div>
+        <h1>Stocks Dashboard</h1>
+        <div>
+            <!-- Modal -->
+            <div data-bind="visible: showStockForm" class="modal-overlay">
+                <div class="modal-content">
+                    <h2 data-bind="text: editingStockId() ? 'Update Stock' : 'Add New Stock'"></h2>
+                    <form>
+                        <label>Stock Name:
+                            <input type="text" data-bind="value: newStockName" />
+                        </label>
+                        <label>Stock Price:
+                            <input type="number" data-bind="value: newStockPrice" />
+                        </label>
+                        <label>Stock Volume:
+                            <input type="number" data-bind="value: newStockVolume" />
+                        </label>
+                        <label>Listing Price:
+                            <input type="number" data-bind="value: newListingPrice" />
+                        </label>
+                        <label>Listed Exchange:
+                            <input type="text" data-bind="value: newListedExchange" />
+                        </label>
+                        <label>Listed Date:
+                            <input type="date" data-bind="value: newListedDate" />
+                        </label>
+                        <div class="modal-buttons">
+                            <!-- <button type="button" class="modern-btn add-btn" data-bind="click: saveStock">Save</button> -->
+                            <button type="button" class="modern-btn add-btn"
+                                data-bind="click: editingStockId() ? updateStocks : saveStock">
+                                <span data-bind="text: editingStockId() ? 'Update' : 'Save'"></span>
+                            </button>
+                            <button type="button" class="modern-btn cancel-btn"
+                                data-bind="click: function() { showStockForm(false) }">Cancel</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <button class="modern-btn add-btn" data-bind="click: function() { showStockForm(true) }">
+                Add Stocks
+            </button>
+            <!-- <button data-bind="click: deleteStocks">
+                Delete Stocks
+            </button>
+            <button data-bind="click:listStocks">
+                List Stocks
+            </button> -->
+            <!-- <button data-bind="click:updateStocks">
+                Update Stocks
+            </button> -->
+        </div><br>
+    </div>
+    <!-- <table border="1" cellpadding="8" cellspacing="0">
+        <thead>
+            <tr>
+                <th>Stock ID</th>
+                <th>Stock Name</th>
+                <th>Stock Price</th>
+                <th>Stock Volume</th>
+                <th>Listing Price</th>
+                <th>Listed Exchange</th>
+                <th>Listed Date</th>
+            </tr>
+        </thead>
+        <tbody data-bind="foreach: stocks">
+            <tr>
+                <td data-bind="text: stockId"></td>
+                <td data-bind="text: stockName"></td>
+                <td data-bind="text: stockPrice"></td>
+                <td data-bind="text: stockVolume"></td>
+                <td data-bind="text: listingPrice"></td>
+                <td data-bind="text: listedExchange"></td>
+                <td data-bind="text: listedDate"></td>
+                <td>
+                    <button data-bind="click: $parent.deleteStocks.bind($data, stockId)">
+                        Delete
+                    </button>
+                </td>
+                <td>
+                      <button data-bind="click: function() { $parent.editStock($data) }">Edit</button>
+                </td>
+            </tr>
+        </tbody>
+    </table> -->
+    <div class="stocks-table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Stock ID</th>
+                    <th>Stock Name</th>
+                    <th>Stock Price</th>
+                    <th>Stock Volume</th>
+                    <th>Listing Price</th>
+                    <th>Listed Exchange</th>
+                    <th>Listed Date</th>
+                    <th>Delete</th>
+                    <th>Edit</th>
+                </tr>
+            </thead>
+            <tbody data-bind="foreach: stocks">
+                <tr>
+                    <td data-bind="text: stockId"></td>
+                    <td data-bind="text: stockName"></td>
+                    <td data-bind="text: stockPrice"></td>
+                    <td data-bind="text: stockVolume"></td>
+                    <td data-bind="text: listingPrice"></td>
+                    <td data-bind="text: listedExchange"></td>
+                    <td data-bind="text: listedDate"></td>
+                    <td>
+                        <button class="delete-btn"
+                            data-bind="click: $parent.deleteStocks.bind($data, stockId)">Delete</button>
+                    </td>
+                    <td>
+                        <button class="edit-btn"
+                            data-bind="click: function() { $parent.editStock($data) }">Edit</button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</div>
+<style>
+    /* Table Container Styling */
+    .stocks-table-container {
+        background-color: #ffffff;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        padding: 20px;
+        margin-top: 30px;
+        overflow-x: auto;
+    }
+
+    /* Modern Table Styling */
+    table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0 10px;
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    thead tr {
+        background-color: #f5f5f5;
+        text-align: left;
+        font-weight: 600;
+    }
+
+    th,
+    td {
+        padding: 14px 16px;
+        border: none;
+    }
+
+    tbody tr {
+        background-color: #fafafa;
+        border-radius: 8px;
+        transition: all 0.2s ease-in-out;
+    }
+
+    tbody tr:hover {
+        background-color: #e3f2fd;
+        transform: scale(1.01);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    }
+
+    tbody td:first-child {
+        border-top-left-radius: 8px;
+        border-bottom-left-radius: 8px;
+    }
+
+    tbody td:last-child {
+        border-top-right-radius: 8px;
+        border-bottom-right-radius: 8px;
+    }
+
+    /* Button Styling */
+    button {
+        padding: 6px 14px;
+        font-size: 13px;
+        font-weight: 500;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: background-color 0.2s ease-in-out;
+    }
+
+    button.edit-btn {
+        background-color: #4caf50;
+        color: white;
+    }
+
+    button.edit-btn:hover {
+        background-color: #388e3c;
+    }
+
+    button.delete-btn {
+        background-color: #f44336;
+        color: white;
+    }
+
+    button.delete-btn:hover {
+        background-color: #d32f2f;
+    }
+
+
+    .modal-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: rgba(0, 0, 0, 0.4);
+        z-index: 999;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .modal-content {
+        background-color: #f4f4f4;
+        padding: 25px 30px;
+        border-radius: 8px;
+        width: 400px;
+        max-width: 90%;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+        animation: fadeIn 0.2s ease-in-out;
+    }
+
+    .modal-content h2 {
+        margin-top: 0;
+        font-size: 20px;
+        color: #333;
+        margin-bottom: 15px;
+    }
+
+    .modal-content label {
+        display: block;
+        margin-bottom: 12px;
+        color: #444;
+        font-weight: 500;
+    }
+
+    .modal-content input[type="text"],
+    .modal-content input[type="number"],
+    .modal-content input[type="date"] {
+        width: 100%;
+        padding: 8px;
+        border: 1px solid #bbb;
+        border-radius: 4px;
+        background-color: #fff;
+        font-size: 14px;
+        margin-top: 4px;
+    }
+
+    .modal-buttons {
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+        margin-top: 20px;
+    }
+
+    .modern-btn {
+        padding: 8px 16px;
+        font-size: 14px;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+    }
+
+    .add-btn {
+        background-color: #4a4a4a;
+        color: white;
+    }
+
+    .add-btn:hover {
+        background-color: #333;
+    }
+
+    .cancel-btn {
+        background-color: #ccc;
+        color: #333;
+    }
+
+    .cancel-btn:hover {
+        background-color: #bbb;
+    }
+
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: scale(0.95);
+        }
+
+        to {
+            opacity: 1;
+            transform: scale(1);
+        }
+    }
+</style>
+
+</style>

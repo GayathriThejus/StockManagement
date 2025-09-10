@@ -1,0 +1,89 @@
+<div class="login-container" data-bind="with: $root">
+  <form id="loginForm" class="login-form" data-bind="submit: login">
+    <h2>Login</h2>
+
+    <label for="username">Username</label>
+    <input type="text" id="username" data-bind="value: username" required />
+
+    <label for="password">Password</label>
+    <input type="password" id="password" data-bind="value: password" required />
+
+    <button type="submit" id="loginButton">Login</button>
+
+    <div id="loginError" class="error-message" data-bind="text: error"></div>
+  </form>
+</div>
+<!-- ...existing style... -->
+<style>
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f8;
+    display: flex;
+    height: 100vh;
+    justify-content: center;
+    align-items: center;
+  }
+
+  /* Container */
+  .login-container {
+    background: #fff;
+    padding: 2rem 2.5rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 400px;
+  }
+
+  /* Form */
+  .login-form h2 {
+    text-align: center;
+    margin-bottom: 1.5rem;
+    color: #333;
+  }
+
+  .login-form label {
+    display: block;
+    margin: 0.5rem 0 0.3rem;
+    color: #555;
+    font-weight: bold;
+  }
+
+  .login-form input {
+    width: 100%;
+    padding: 0.7rem;
+    margin-bottom: 1rem;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 1rem;
+  }
+
+  .login-form button {
+    width: 100%;
+    padding: 0.75rem;
+    background-color: #1976d2;
+    border: none;
+    color: white;
+    font-size: 1rem;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+
+  .login-form button:hover {
+    background-color: #125ea2;
+  }
+
+  .error-message {
+    color: red;
+    font-size: 0.9rem;
+    margin-top: 0.5rem;
+    text-align: center;
+  }
+</style>

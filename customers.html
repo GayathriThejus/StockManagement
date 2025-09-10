@@ -1,0 +1,72 @@
+<!--
+ Copyright (c) 2014, 2025, Oracle and/or its affiliates.
+ Licensed under The Universal Permissive License (UPL), Version 1.0
+ as shown at https://oss.oracle.com/licenses/upl/
+ -->
+<div class="oj-hybrid-padding">
+  <h1>Customers Page</h1>
+  <div>
+    <button data-bind="click:showAddForm">
+      Add Customer
+    </button>
+
+
+    <div data-bind="visible: showAddForm">
+
+      <form data-bind="submit: isEditing() ? updateCustomer : addCustomer">
+        <label>First Name:
+          <input type="text" data-bind="value: firstName" required />
+        </label><br>
+        <label>Last Name:
+          <input type="text" data-bind="value: lastName" required />
+        </label><br>
+        <label>Phone Number:
+          <input type="text" data-bind="value: phoneNumber" required />
+        </label><br>
+        <label>City:
+          <input type="text" data-bind="value: city" required />
+        </label><br>
+        <label>Email ID:
+          <input type="text" data-bind="value: emailId" required />
+        </label><br><br>
+        <button type="submit">Save</button>
+      </form>
+
+    </div>
+
+    <button data-bind="click:deleteCustomer">
+      Delete Customer
+    </button>
+    <button data-bind="click:listCustomers">
+      List Customers
+    </button>
+    <button data-bind="click:updateCustomer">
+      Update Customers
+    </button>
+  </div><br>
+  <table border="1" cellpadding="8" cellspacing="0">
+    <thead>
+      <tr>
+
+        <th>First Name</th>
+        <th>Last Name</th>
+        <th>Phone Number</th>
+        <th>City</th>
+        <th>EmailId</th>
+      </tr>
+    </thead>
+    <tbody data-bind="foreach: customers">
+      <tr>
+        <td data-bind="text: firstName"></td>
+        <td data-bind="text: lastName"></td>
+        <td data-bind="text: phoneNumber"></td>
+        <td data-bind="text: city"></td>
+        <td data-bind="text: emailId"></td>
+        <td>
+          <button data-bind="click: $parent.deleteCustomer">Delete</button>
+        <td><button data-bind="click: $parent.editCustomer">Edit</button></td>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
